@@ -51,7 +51,7 @@ function home() {
   const box = $(‘#quote’);
 
   // Special event: 0.5% chance (Math.random() gives 0 to 0.999...)
-  if (Math.random() < 0.005) {
+  if (Math.random() < 0.1) {
     box.textContent = ‘“With Great Power, Comes Great Responsibility” — Ben Parker’;
     box.classList.add(‘special’);
     return; // skip the API call
