@@ -2,71 +2,19 @@
 // Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387
 
 // ---------- storage: keeps data in the browser so it survives a page reload ----------
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { 
-  getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, arrayUnion 
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-const firebaseConfig = { /* Populate with actual config keys from Firebase settings */ };
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-const sessionsCol = collection(db, "sessions");
-
 const mem = {};
-// Keeps local settings (like reminders and usernames) on the device
-const load = (key, fallback) => {
-  try { const v = localStorage.getItem(key); if (v !== null) return JSON.parse(v); } catch {}
-  return fallback;
-};
-const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-
-// Live cloud session getter
-const getSessions = () => mem.sm_sessions || [];
-const courseNames = () => [...new Set(getSessions().map(s => s.course))];
-
-// REACTIVE SNAPSHOT ENGINE: Triggers UI re-renders on any cloud update
-async function startStudyMate() {
+function load(key, fallback) {
+  if (key in mem) return mem[key];
   try {
-    await signInAnonymously(auth);
-    onSnapshot(sessionsCol, snapshot => {
-      mem.sm_sessions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      const run = pages[document.body.dataset.page];
-      if (run) run(); 
-    });
-  } catch (e) {
-    console.error("Initialization error:", e);
-  }
+    const v = localStorage.getItem(key);
+    if (v !== null) return JSON.parse(v);
+  } catch (e) {}
+  return fallback;
 }
-startStudyMate();
-
-// REFACTORED ACTIONS (Replace old 'save' lines in your button clicks)
-// 1. In create():
-async function createSession(course, date, time, seats) {
-  await addDoc(sessionsCol, { course, date, time, max: seats, joined: [], ratings: [], owner: auth.currentUser.uid });
+function save(key, value) {
+  mem[key] = value;
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
-
-// 2. In session() (Joining):
-async function joinSession(sessionId, userName) {
-  await updateDoc(doc(db, "sessions", sessionId), { joined: arrayUnion(userName) });
-  save('sm_user', userName);
-}
-
-// 3. In mine() (Leaving):
-async function leaveSession(sessionId, userName) {
-  const s = getSessions().find(x => x.id === sessionId);
-  await updateDoc(doc(db, "sessions", sessionId), { 
-    joined: s.joined.filter(n => n !== userName) 
-  });
-}
-
-// 4. In rate() (Ratings):
-async function submitRating(sessionId, name, stars) {
-  await updateDoc(doc(db, "sessions", sessionId), { ratings: arrayUnion({ name, stars }) });
-  save('sm_user', name);
-}
-
 
 // ---------- small helpers ----------
 const $ = (sel) => document.querySelector(sel);
