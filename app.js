@@ -48,19 +48,11 @@ const courseNames = () => [...new Set(getSessions().map((s) => s.course))];
 // HOME: shows a quote from a live public API (dummyjson.com, no key needed)
 // =====================================================================
 function home() {
-  const box = $(‘#quote’);
-
-  // Special event: 0.5% chance (Math.random() gives 0 to 0.999...)
-  if (Math.random() < 1) {
-    box.textContent = ‘“With Great Power, Comes Great Responsibility” — Ben Parker’;
-    box.classList.add(‘special’);
-    return; // skip the API call
-  }
-
-  fetch(‘https://dummyjson.com/quotes/random’)
-    .then((r) => { if (!r.ok) throw new Error(‘bad response’); return r.json(); })
-    .then((d) => { box.textContent = ‘“‘ + d.quote + ‘” — ‘ + d.author; })
-    .catch(() => { box.textContent = ‘Could not load a quote right now. Keep studying!’; });
+  const box = $('#quote');
+  fetch('https://dummyjson.com/quotes/random')
+    .then((r) => { if (!r.ok) throw new Error('bad response'); return r.json(); })
+    .then((d) => { box.textContent = '“' + d.quote + '” — ' + d.author; })
+    .catch(() => { box.textContent = 'Could not load a quote right now. Keep studying!'; });
 }
 
 // =====================================================================
