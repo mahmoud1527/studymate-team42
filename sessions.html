@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- StudyMate - Find sessions page. Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find sessions - StudyMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sessions">
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">StudyMate</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="sessions.html" class=active>Sessions</a></li><li><a href="create.html">Create</a></li><li><a href="mine.html">My sessions</a></li><li><a href="resources.html">Resources</a></li><li><a href="rate.html">Ratings</a></li><li><a href="reminders.html">Reminders</a></li></ul>
+  </nav>
+</header>
+<main>
+<h1>Find a session</h1>
+<div class="row">
+  <input id="q" type="text" placeholder="Search course...">
+  <button class="btn" id="search-btn">Search</button>
+  <button class="btn danger" id="reset-btn">Show all</button>
+</div>
+<p class="msg" id="msg"></p>
+<div id="list"></div>
+</main>
+<footer>StudyMate &middot; Team 42 &middot; Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387</footer>
+<script src="app.js"></script>
+</body>
+</html>

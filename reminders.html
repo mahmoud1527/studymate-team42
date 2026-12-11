@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- StudyMate - Study reminders page. Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study reminders - StudyMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="reminders">
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">StudyMate</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="sessions.html">Sessions</a></li><li><a href="create.html">Create</a></li><li><a href="mine.html">My sessions</a></li><li><a href="resources.html">Resources</a></li><li><a href="rate.html">Ratings</a></li><li><a href="reminders.html" class=active>Reminders</a></li></ul>
+  </nav>
+</header>
+<main>
+<h1>Study reminders</h1>
+<div class="card">
+  <div class="row"><select id="session-select"></select></div>
+  <div class="row"><input id="when" type="datetime-local"></div>
+  <button class="btn" id="set-btn">Set reminder</button>
+  <p class="msg" id="msg"></p>
+</div>
+<h2>My reminders</h2>
+<div id="list"></div>
+</main>
+<footer>StudyMate &middot; Team 42 &middot; Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387</footer>
+<script src="app.js"></script>
+</body>
+</html>

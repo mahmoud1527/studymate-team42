@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- StudyMate - Ratings page. Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratings - StudyMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="rate">
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">StudyMate</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="sessions.html">Sessions</a></li><li><a href="create.html">Create</a></li><li><a href="mine.html">My sessions</a></li><li><a href="resources.html">Resources</a></li><li><a href="rate.html" class=active>Ratings</a></li><li><a href="reminders.html">Reminders</a></li></ul>
+  </nav>
+</header>
+<main>
+<h1>Rate a session</h1>
+<div class="card">
+  <div class="row"><select id="session-select"></select></div>
+  <div class="stars" id="stars"></div>
+  <div class="row"><input id="name" type="text" placeholder="Your name..."></div>
+  <button class="btn" id="submit-btn">Submit</button>
+  <p><strong id="avg"></strong></p>
+  <p class="msg" id="msg"></p>
+</div>
+<h2>Find highly rated sessions</h2>
+<div class="row">
+  <input id="min" type="number" placeholder="Minimum rating (1 to 5)">
+  <button class="btn" id="filter-btn">Filter</button>
+</div>
+<p class="msg" id="fmsg"></p>
+<div id="flist"></div>
+</main>
+<footer>StudyMate &middot; Team 42 &middot; Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387</footer>
+<script src="app.js"></script>
+</body>
+</html>

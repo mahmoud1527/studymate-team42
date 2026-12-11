@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- StudyMate - Course resources page. Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387 -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course resources - StudyMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="resources">
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">StudyMate</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="sessions.html">Sessions</a></li><li><a href="create.html">Create</a></li><li><a href="mine.html">My sessions</a></li><li><a href="resources.html" class=active>Resources</a></li><li><a href="rate.html">Ratings</a></li><li><a href="reminders.html">Reminders</a></li></ul>
+  </nav>
+</header>
+<main>
+<h1>Course resources</h1>
+<div class="row">
+  <select id="course"></select>
+  <button class="btn" id="show-btn">Show</button>
+</div>
+<p class="msg" id="msg"></p>
+<div id="list"></div>
+<h2>Add a resource</h2>
+<div class="card">
+  <div class="row"><input id="title" type="text" placeholder="Title"></div>
+  <div class="row"><input id="link" type="text" placeholder="Link (https://...)"></div>
+  <p>The resource is added to the course chosen above.</p>
+  <button class="btn" id="add-btn">Add</button>
+</div>
+</main>
+<footer>StudyMate &middot; Team 42 &middot; Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387</footer>
+<script src="app.js"></script>
+</body>
+</html>
