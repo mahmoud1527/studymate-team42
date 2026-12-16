@@ -48,11 +48,17 @@ const courseNames = () => [...new Set(getSessions().map((s) => s.course))];
 // HOME: shows a quote from a live public API (dummyjson.com, no key needed)
 // =====================================================================
 function home() {
-  const box = $('#quote');
-  fetch('https://dummyjson.com/quotes/random')
-    .then((r) => { if (!r.ok) throw new Error('bad response'); return r.json(); })
-    .then((d) => { box.textContent = '“' + d.quote + '” — ' + d.author; })
-    .catch(() => { box.textContent = 'Could not load a quote right now. Keep studying!'; });
+  const box = $('#quote'), btn = $('#new-quote');
+  // fetch one random quote from the DummyJSON API and show it in the quote box
+  function loadQuote() {
+    box.textContent = 'Loading a quote...';
+    fetch('https://dummyjson.com/quotes/random')
+      .then((r) => { if (!r.ok) throw new Error('bad response'); return r.json(); })
+      .then((d) => { box.textContent = '\u201C' + d.quote + '\u201D \u2014 ' + d.author; })
+      .catch(() => { box.textContent = 'Could not load a quote right now. Keep studying!'; });
+  }
+  loadQuote();                    // once when the page opens
+  btn.onclick = loadQuote;        // and again every time the button is clicked
 }
 
 // =====================================================================
