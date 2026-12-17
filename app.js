@@ -1,3 +1,4 @@
+// StudyMate shared script - each page runs only its own function (see the bottom).
 // Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387
 
 // ---------- storage: keeps data in the browser so it survives a page reload ----------
@@ -48,8 +49,17 @@ const courseNames = () => [...new Set(getSessions().map((s) => s.course))];
 // =====================================================================
 function home() {
   const box = $('#quote'), btn = $('#new-quote');
+  // a special quote that shows up now and then (about 1 time in 500)
+  const SPECIAL = '\u201CWith great power comes great responsibility.\u201D \u2014 Ben Parker';
   // fetch one random quote from the DummyJSON API and show it in the quote box
   function loadQuote() {
+    box.classList.remove('web');    // back to the normal look
+    // 1 time in 500, show the special quote with the red cobweb style instead
+    if (Math.random() < 0.002) {
+      box.textContent = SPECIAL;
+      box.classList.add('web');
+      return;
+    }
     box.textContent = 'Loading a quote...';
     fetch('https://dummyjson.com/quotes/random')
       .then((r) => { if (!r.ok) throw new Error('bad response'); return r.json(); })
