@@ -1,4 +1,3 @@
-// StudyMate shared script - each page runs only its own function (see the bottom).
 // Owner: Mahmoud Hesham Youssef Tawfik Elmenshawy, 19001387
 
 // ---------- storage: keeps data in the browser so it survives a page reload ----------
