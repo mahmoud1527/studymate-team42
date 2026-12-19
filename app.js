@@ -77,7 +77,7 @@ function home() {
   function loadQuote() {
     box.classList.remove('web');    // back to the normal look
     // 1 time in 500, show the special quote with the red cobweb style instead
-    if (Math.random() < 0.1) {
+    if (Math.random() < 0.002) {
       box.textContent = SPECIAL;
       box.classList.add('web');
       hangSpider(box);              // a little pixel spider hangs below the box
