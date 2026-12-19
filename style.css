@@ -64,7 +64,18 @@ footer{text-align:center;color:var(--muted);padding:24px 12px;font-size:.9rem}
 }
 
 /* special quote: red box with cobwebs in two corners */
-.quote.web{position:relative;padding:22px 100px;overflow:hidden;background:#b3121c;color:#fff;border-left-color:#5e0a0f;font-style:normal;font-weight:600}
-.quote.web::before,.quote.web::after{content:"";position:absolute;width:90px;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='white' stroke-opacity='.75' stroke-width='1'%3E%3Cpath d='M0 0L100 100M0 0L100 45M0 0L45 100M0 0L100 8M0 0L8 100'/%3E%3Cpath d='M18 0Q14 14 0 18M36 0Q28 28 0 36M56 0Q42 42 0 56M78 0Q58 58 0 78'/%3E%3C/g%3E%3C/svg%3E") no-repeat;background-size:contain;pointer-events:none}
-.quote.web::before{top:0;left:0}
-.quote.web::after{bottom:0;right:0;transform:rotate(180deg)}
+.quote.web{position:relative;padding:22px 100px;margin-bottom:110px;background:#b3121c;color:#fff;border-left-color:#5e0a0f;font-style:normal;font-weight:600}
+.quote.web .webs{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none}
+.quote.web .webs::before,.quote.web .webs::after{content:"";position:absolute;width:90px;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='white' stroke-opacity='.75' stroke-width='1'%3E%3Cpath d='M0 0L100 100M0 0L100 45M0 0L45 100M0 0L100 8M0 0L8 100'/%3E%3Cpath d='M18 0Q14 14 0 18M36 0Q28 28 0 36M56 0Q42 42 0 56M78 0Q58 58 0 78'/%3E%3C/g%3E%3C/svg%3E") no-repeat;background-size:contain;pointer-events:none}
+.quote.web .webs::before{top:0;left:0}
+.quote.web .webs::after{bottom:0;right:0;transform:rotate(180deg)}
+
+/* the pixel art hanging upside down on a web below the special quote box */
+.quote.web{margin-bottom:185px}
+.hanger{position:absolute;top:100%;right:50px;width:120px;height:0;pointer-events:none}
+.hanger .dangler{position:absolute;top:0;left:60px;width:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 3s ease-in-out infinite}
+.hanger .thread{display:block;width:2px;height:100px;background:#7c8199}
+.hanger img{width:46px;height:auto;image-rendering:pixelated}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:600px){.quote.web{padding:22px 60px}.hanger{right:16px}}
+@media(prefers-reduced-motion:reduce){.hanger .dangler{animation:none}}

@@ -44,6 +44,28 @@ function getSessions() {
 }
 const courseNames = () => [...new Set(getSessions().map((s) => s.course))];
 
+// ---------- fun extra: the pixel art hanging upside down on a thread ----------
+// The picture is Mahmoud's own pixel art, saved inside the code as text (a data URL),
+// so the site still needs only app.js and style.css.
+const SPIDER_PIC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAcCAYAAACDBoQZAAABVklEQVR4XpWVy23DMBBERcFd+GalAacAV2GfVUpqsc/uJRUkt7gNGkNgiOGKu1QGEMTvo/ZHTdNAKaWMJXxHmqNJAP7Op7IE7xHQhSmIGgG7sB5oD7CBARKBLNCaXWGYWK73Ygp1/P4tD6Rt+hDrFVhgBEGX5atuxmI8ENuEc50Ck4Kon+da2znnxI5+BQ/RPQebGgAZUzOA1pfH57oBllP1RAXRVxiDeb05CgcWn6Gh5tB3CiCQvlII9zbR5MnYAHOtX9DHOIFuEsPU1+dSHrQ/bo+mzzmM27U1QBqAPQmrghuaaNtoMhg0mXnFRGVQ6OvmYyzM5pStiB6ka6aCbBpE5lGbW2OP37wobm6N6ItUPaB7Odpbgo7XgIRi/uBNjcYUGP4D5nmu0YRZ6EdyZxVEjYAuzAtEFKAubBRRbz52wj/VwFC0e0Nvixzq1qYtdltKXn2+AQ6P+B3gpJu3AAAAAElFTkSuQmCC';
+function hangSpider(box) {
+  // the thread and the pixel art, swinging together
+  const dangler = document.createElement('span');
+  dangler.className = 'dangler';
+  dangler.innerHTML = '<span class="thread"></span>';
+  const pic = document.createElement('img');
+  pic.src = SPIDER_PIC;
+  pic.alt = '';
+  dangler.appendChild(pic);
+  const hanger = document.createElement('span');
+  hanger.className = 'hanger';
+  hanger.appendChild(dangler);
+  box.appendChild(hanger);
+  const webs = document.createElement('span');                  // holds the corner cobwebs, clipped to the box
+  webs.className = 'webs';
+  box.appendChild(webs);
+}
+
 // =====================================================================
 // HOME: shows a quote from a live public API (dummyjson.com, no key needed)
 // =====================================================================
@@ -58,6 +80,7 @@ function home() {
     if (Math.random() < 0.002) {
       box.textContent = SPECIAL;
       box.classList.add('web');
+      hangSpider(box);              // a little pixel spider hangs below the box
       return;
     }
     box.textContent = 'Loading a quote...';
